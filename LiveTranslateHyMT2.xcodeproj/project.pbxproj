@@ -1,0 +1,591 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00C0E31CA4EF2B4CCF623BFE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D09CF31069149F0C399A9D5B /* Assets.xcassets */; };
+		18A009F82111D206347D308E /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = D15C41610FD0A78837F84449 /* README.md */; };
+		20A6486AD2026183F7FB6889 /* tokenizer.json in Resources */ = {isa = PBXBuildFile; fileRef = ACE4AE6F267F01B889F07A9C /* tokenizer.json */; };
+		278ED0E67A1D3407A9F527DF /* MicrophoneCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D70A24256CA6DB43D95083F /* MicrophoneCapture.swift */; };
+		32178602323ADD18C38F4362 /* ZeticMLange in Frameworks */ = {isa = PBXBuildFile; productRef = EEDDFBE4A36C2229D115C11E /* ZeticMLange */; };
+		3A9F014B4B53C4A62D4187BC /* TranscriptStabilizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11933125C15CC815AD4F4496 /* TranscriptStabilizer.swift */; };
+		3BA9AA703B5B096271771AE6 /* RealTimeTranslatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444432CE73DB2CF3BF2B7CA9 /* RealTimeTranslatorApp.swift */; };
+		42E5D1127E66D5A3FA7DCF90 /* TranslatorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5133258710F9D55505A3B04E /* TranslatorViewModel.swift */; };
+		4BEC84BCEB34D085E6AA044E /* VoiceActivityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D8244F37F1A7FB3778E6ED /* VoiceActivityDetector.swift */; };
+		58E3A852290A8F4421192DE7 /* Transcript.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73C13C2220978782C6F7219 /* Transcript.swift */; };
+		58EBFABDCCC2011F332419A8 /* AppleSpeechStreamingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 558D8A50B2EAC9C471D4637A /* AppleSpeechStreamingController.swift */; };
+		5D4B1795B894687C54596070 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6EE859BBA1916FD4ACF02CE4 /* Accelerate.framework */; };
+		6B8D13198CC2442426862441 /* MoonshineModelContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05CDC7E72BFBFA7749791C6A /* MoonshineModelContract.swift */; };
+		6EEF24C374FB41DDE9FFAAD9 /* AVFAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 970F99EC80BA4CC427EA26F4 /* AVFAudio.framework */; };
+		760AA88E5DEDD8C27652E84F /* TranscriptStabilizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0603A149F2222FB4C1581BA8 /* TranscriptStabilizerTests.swift */; };
+		792867099D5B3BA3247A7FF2 /* ZeticMoonshineBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49C89F67C346187644762E0C /* ZeticMoonshineBackend.swift */; };
+		79746D9328D3B78736D63235 /* MoonshineTokenizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55933104D9495B083457E876 /* MoonshineTokenizer.swift */; };
+		9ABBBC1E7CEA80A2A515406F /* TranslationPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49595E4972703DAB6AB3F580 /* TranslationPipeline.swift */; };
+		CD36916528FBC3C63C00A210 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = F413322A8C3D2B1A9AB7AEF2 /* Language.swift */; };
+		DC5DCFD13E419229025A4720 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E6B350C6318CCE26BA5258D /* ContentView.swift */; };
+		DEDCCD8F74D8F991A6EB31F6 /* ModelStorageMaintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9AA57B1AE6BBC27BA7FBA73 /* ModelStorageMaintenance.swift */; };
+		E4E28270A5431635A5C1F57C /* StreamingASRController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA73E917533215D1AF4BD849 /* StreamingASRController.swift */; };
+		E7B2B71DA79F2ABE4F637C8D /* Speech.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8F18199570E669049B0EAE32 /* Speech.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		661F62B9C47D954A26863ACE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 833C21202DDC5C2BBD12AF4C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0DD537684F89983BE04B1720;
+			remoteInfo = LiveTranslateHyMT2;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		05CDC7E72BFBFA7749791C6A /* MoonshineModelContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonshineModelContract.swift; sourceTree = "<group>"; };
+		0603A149F2222FB4C1581BA8 /* TranscriptStabilizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptStabilizerTests.swift; sourceTree = "<group>"; };
+		11933125C15CC815AD4F4496 /* TranscriptStabilizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptStabilizer.swift; sourceTree = "<group>"; };
+		232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Defaults.xcconfig; sourceTree = "<group>"; };
+		25D8244F37F1A7FB3778E6ED /* VoiceActivityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceActivityDetector.swift; sourceTree = "<group>"; };
+		444432CE73DB2CF3BF2B7CA9 /* RealTimeTranslatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealTimeTranslatorApp.swift; sourceTree = "<group>"; };
+		49595E4972703DAB6AB3F580 /* TranslationPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationPipeline.swift; sourceTree = "<group>"; };
+		49C89F67C346187644762E0C /* ZeticMoonshineBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZeticMoonshineBackend.swift; sourceTree = "<group>"; };
+		5133258710F9D55505A3B04E /* TranslatorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslatorViewModel.swift; sourceTree = "<group>"; };
+		558D8A50B2EAC9C471D4637A /* AppleSpeechStreamingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSpeechStreamingController.swift; sourceTree = "<group>"; };
+		55933104D9495B083457E876 /* MoonshineTokenizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonshineTokenizer.swift; sourceTree = "<group>"; };
+		6D70A24256CA6DB43D95083F /* MicrophoneCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrophoneCapture.swift; sourceTree = "<group>"; };
+		6E6B350C6318CCE26BA5258D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		6EE859BBA1916FD4ACF02CE4 /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
+		82E5327CF560645C12198CF8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8F18199570E669049B0EAE32 /* Speech.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Speech.framework; path = System/Library/Frameworks/Speech.framework; sourceTree = SDKROOT; };
+		8FAC9C6D9F447D7FC6036CD8 /* LiveTranslateHyMT2Tests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LiveTranslateHyMT2Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		970F99EC80BA4CC427EA26F4 /* AVFAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFAudio.framework; path = System/Library/Frameworks/AVFAudio.framework; sourceTree = SDKROOT; };
+		989C9E91C7B152B2976AC49C /* LiveTranslateHyMT2.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LiveTranslateHyMT2.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ACE4AE6F267F01B889F07A9C /* tokenizer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tokenizer.json; sourceTree = "<group>"; };
+		BA73E917533215D1AF4BD849 /* StreamingASRController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingASRController.swift; sourceTree = "<group>"; };
+		D09CF31069149F0C399A9D5B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D15C41610FD0A78837F84449 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		F413322A8C3D2B1A9AB7AEF2 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
+		F73C13C2220978782C6F7219 /* Transcript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transcript.swift; sourceTree = "<group>"; };
+		F9AA57B1AE6BBC27BA7FBA73 /* ModelStorageMaintenance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelStorageMaintenance.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		58B878648CB24E0463C944E0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				32178602323ADD18C38F4362 /* ZeticMLange in Frameworks */,
+				5D4B1795B894687C54596070 /* Accelerate.framework in Frameworks */,
+				6EEF24C374FB41DDE9FFAAD9 /* AVFAudio.framework in Frameworks */,
+				E7B2B71DA79F2ABE4F637C8D /* Speech.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5820E44F3F43540356EBA8CE /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				6EE859BBA1916FD4ACF02CE4 /* Accelerate.framework */,
+				970F99EC80BA4CC427EA26F4 /* AVFAudio.framework */,
+				8F18199570E669049B0EAE32 /* Speech.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		61A5D3572D94E3E8A659C391 /* RealTimeTranslatorTests */ = {
+			isa = PBXGroup;
+			children = (
+				0603A149F2222FB4C1581BA8 /* TranscriptStabilizerTests.swift */,
+			);
+			path = RealTimeTranslatorTests;
+			sourceTree = "<group>";
+		};
+		82FE0FC85079B576A481EFD4 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				6D70A24256CA6DB43D95083F /* MicrophoneCapture.swift */,
+				25D8244F37F1A7FB3778E6ED /* VoiceActivityDetector.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		918C2DB1BDE06B7B81F588DF /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				F9AA57B1AE6BBC27BA7FBA73 /* ModelStorageMaintenance.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		A1C304C0BD01C5D2B4B2680A = {
+			isa = PBXGroup;
+			children = (
+				BD9A16D2E75DAF2DC5EDE1E2 /* LiveTranslateHyMT2 */,
+				EFA34874A49A512CA49DD9D7 /* RealTimeTranslator */,
+				61A5D3572D94E3E8A659C391 /* RealTimeTranslatorTests */,
+				5820E44F3F43540356EBA8CE /* Frameworks */,
+				D168E4F163AA8B6D3BA85791 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A7848AE5E806A9D078050626 /* Streaming */ = {
+			isa = PBXGroup;
+			children = (
+				558D8A50B2EAC9C471D4637A /* AppleSpeechStreamingController.swift */,
+				05CDC7E72BFBFA7749791C6A /* MoonshineModelContract.swift */,
+				55933104D9495B083457E876 /* MoonshineTokenizer.swift */,
+				BA73E917533215D1AF4BD849 /* StreamingASRController.swift */,
+				11933125C15CC815AD4F4496 /* TranscriptStabilizer.swift */,
+				49C89F67C346187644762E0C /* ZeticMoonshineBackend.swift */,
+			);
+			path = Streaming;
+			sourceTree = "<group>";
+		};
+		BD9A16D2E75DAF2DC5EDE1E2 /* LiveTranslateHyMT2 */ = {
+			isa = PBXGroup;
+			children = (
+				232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */,
+			);
+			name = LiveTranslateHyMT2;
+			path = .;
+			sourceTree = "<group>";
+		};
+		BF77CBC446BAADA0DDCDA653 /* Translation */ = {
+			isa = PBXGroup;
+			children = (
+				49595E4972703DAB6AB3F580 /* TranslationPipeline.swift */,
+			);
+			path = Translation;
+			sourceTree = "<group>";
+		};
+		CD404FF0E378771DFEA15E13 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				5133258710F9D55505A3B04E /* TranslatorViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		D168E4F163AA8B6D3BA85791 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				989C9E91C7B152B2976AC49C /* LiveTranslateHyMT2.app */,
+				8FAC9C6D9F447D7FC6036CD8 /* LiveTranslateHyMT2Tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D661A994B6560E5FCC5D9B6D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F413322A8C3D2B1A9AB7AEF2 /* Language.swift */,
+				F73C13C2220978782C6F7219 /* Transcript.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DC295F6838ADCB5CEC42B974 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D15C41610FD0A78837F84449 /* README.md */,
+				ACE4AE6F267F01B889F07A9C /* tokenizer.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		EFA34874A49A512CA49DD9D7 /* RealTimeTranslator */ = {
+			isa = PBXGroup;
+			children = (
+				D09CF31069149F0C399A9D5B /* Assets.xcassets */,
+				6E6B350C6318CCE26BA5258D /* ContentView.swift */,
+				82E5327CF560645C12198CF8 /* Info.plist */,
+				444432CE73DB2CF3BF2B7CA9 /* RealTimeTranslatorApp.swift */,
+				82FE0FC85079B576A481EFD4 /* Audio */,
+				D661A994B6560E5FCC5D9B6D /* Models */,
+				DC295F6838ADCB5CEC42B974 /* Resources */,
+				918C2DB1BDE06B7B81F588DF /* Storage */,
+				A7848AE5E806A9D078050626 /* Streaming */,
+				BF77CBC446BAADA0DDCDA653 /* Translation */,
+				CD404FF0E378771DFEA15E13 /* ViewModel */,
+			);
+			path = RealTimeTranslator;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0DD537684F89983BE04B1720 /* LiveTranslateHyMT2 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D2F238E27EB8F7AD993A7E63 /* Build configuration list for PBXNativeTarget "LiveTranslateHyMT2" */;
+			buildPhases = (
+				B30D2036AA0984028D0332D3 /* Sources */,
+				F4EB53121517E1C5ABECCDB5 /* Resources */,
+				58B878648CB24E0463C944E0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LiveTranslateHyMT2;
+			packageProductDependencies = (
+				EEDDFBE4A36C2229D115C11E /* ZeticMLange */,
+			);
+			productName = LiveTranslateHyMT2;
+			productReference = 989C9E91C7B152B2976AC49C /* LiveTranslateHyMT2.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F481BF01818761402160BFF5 /* LiveTranslateHyMT2Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EB83CF70AA18AD850346C3D6 /* Build configuration list for PBXNativeTarget "LiveTranslateHyMT2Tests" */;
+			buildPhases = (
+				C72A9B525458A1534BDDA772 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1F43EB7EF41A207243CC4B96 /* PBXTargetDependency */,
+			);
+			name = LiveTranslateHyMT2Tests;
+			packageProductDependencies = (
+			);
+			productName = LiveTranslateHyMT2Tests;
+			productReference = 8FAC9C6D9F447D7FC6036CD8 /* LiveTranslateHyMT2Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		833C21202DDC5C2BBD12AF4C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = E4EA288D9BB465765FA0EDC9 /* Build configuration list for PBXProject "LiveTranslateHyMT2" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A1C304C0BD01C5D2B4B2680A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8B1F15758863642376567322 /* XCRemoteSwiftPackageReference "ZeticMLangeiOS" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D168E4F163AA8B6D3BA85791 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0DD537684F89983BE04B1720 /* LiveTranslateHyMT2 */,
+				F481BF01818761402160BFF5 /* LiveTranslateHyMT2Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F4EB53121517E1C5ABECCDB5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00C0E31CA4EF2B4CCF623BFE /* Assets.xcassets in Resources */,
+				18A009F82111D206347D308E /* README.md in Resources */,
+				20A6486AD2026183F7FB6889 /* tokenizer.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B30D2036AA0984028D0332D3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				58EBFABDCCC2011F332419A8 /* AppleSpeechStreamingController.swift in Sources */,
+				DC5DCFD13E419229025A4720 /* ContentView.swift in Sources */,
+				CD36916528FBC3C63C00A210 /* Language.swift in Sources */,
+				278ED0E67A1D3407A9F527DF /* MicrophoneCapture.swift in Sources */,
+				DEDCCD8F74D8F991A6EB31F6 /* ModelStorageMaintenance.swift in Sources */,
+				6B8D13198CC2442426862441 /* MoonshineModelContract.swift in Sources */,
+				79746D9328D3B78736D63235 /* MoonshineTokenizer.swift in Sources */,
+				3BA9AA703B5B096271771AE6 /* RealTimeTranslatorApp.swift in Sources */,
+				E4E28270A5431635A5C1F57C /* StreamingASRController.swift in Sources */,
+				58E3A852290A8F4421192DE7 /* Transcript.swift in Sources */,
+				3A9F014B4B53C4A62D4187BC /* TranscriptStabilizer.swift in Sources */,
+				9ABBBC1E7CEA80A2A515406F /* TranslationPipeline.swift in Sources */,
+				42E5D1127E66D5A3FA7DCF90 /* TranslatorViewModel.swift in Sources */,
+				4BEC84BCEB34D085E6AA044E /* VoiceActivityDetector.swift in Sources */,
+				792867099D5B3BA3247A7FF2 /* ZeticMoonshineBackend.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C72A9B525458A1534BDDA772 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				760AA88E5DEDD8C27652E84F /* TranscriptStabilizerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1F43EB7EF41A207243CC4B96 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0DD537684F89983BE04B1720 /* LiveTranslateHyMT2 */;
+			targetProxy = 661F62B9C47D954A26863ACE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		90A812B714AB0A82CE874961 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RealTimeTranslator/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zeticai.demo.livetranslatehymt2;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A1C02D67B8C6706154DFAC86 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RealTimeTranslator/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zeticai.demo.livetranslatehymt2;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A6C22F265274C49C02CACA98 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C65BF574F0465438AAD1D4CA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zeticai.demo.LiveTranslateHyMT2Tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiveTranslateHyMT2.app/LiveTranslateHyMT2";
+			};
+			name = Release;
+		};
+		F009D5AE78CFC0ABBFFC0061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F0414B927519961A3EE827C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zeticai.demo.LiveTranslateHyMT2Tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiveTranslateHyMT2.app/LiveTranslateHyMT2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D2F238E27EB8F7AD993A7E63 /* Build configuration list for PBXNativeTarget "LiveTranslateHyMT2" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1C02D67B8C6706154DFAC86 /* Debug */,
+				90A812B714AB0A82CE874961 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E4EA288D9BB465765FA0EDC9 /* Build configuration list for PBXProject "LiveTranslateHyMT2" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F009D5AE78CFC0ABBFFC0061 /* Debug */,
+				A6C22F265274C49C02CACA98 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EB83CF70AA18AD850346C3D6 /* Build configuration list for PBXNativeTarget "LiveTranslateHyMT2Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0414B927519961A3EE827C0 /* Debug */,
+				C65BF574F0465438AAD1D4CA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8B1F15758863642376567322 /* XCRemoteSwiftPackageReference "ZeticMLangeiOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/zetic-ai/ZeticMLangeiOS.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		EEDDFBE4A36C2229D115C11E /* ZeticMLange */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B1F15758863642376567322 /* XCRemoteSwiftPackageReference "ZeticMLangeiOS" */;
+			productName = ZeticMLange;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 833C21202DDC5C2BBD12AF4C /* Project object */;
+}

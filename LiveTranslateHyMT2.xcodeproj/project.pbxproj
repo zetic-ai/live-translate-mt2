@@ -46,7 +46,6 @@
 		05CDC7E72BFBFA7749791C6A /* MoonshineModelContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonshineModelContract.swift; sourceTree = "<group>"; };
 		0603A149F2222FB4C1581BA8 /* TranscriptStabilizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptStabilizerTests.swift; sourceTree = "<group>"; };
 		11933125C15CC815AD4F4496 /* TranscriptStabilizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptStabilizer.swift; sourceTree = "<group>"; };
-		232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Defaults.xcconfig; sourceTree = "<group>"; };
 		25D8244F37F1A7FB3778E6ED /* VoiceActivityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceActivityDetector.swift; sourceTree = "<group>"; };
 		444432CE73DB2CF3BF2B7CA9 /* RealTimeTranslatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealTimeTranslatorApp.swift; sourceTree = "<group>"; };
 		49595E4972703DAB6AB3F580 /* TranslationPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationPipeline.swift; sourceTree = "<group>"; };
@@ -64,6 +63,7 @@
 		989C9E91C7B152B2976AC49C /* LiveTranslateHyMT2.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LiveTranslateHyMT2.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ACE4AE6F267F01B889F07A9C /* tokenizer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tokenizer.json; sourceTree = "<group>"; };
 		BA73E917533215D1AF4BD849 /* StreamingASRController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingASRController.swift; sourceTree = "<group>"; };
+		C8DFF6CAB36F023AFAF2BC96 /* Defaults.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Defaults.xcconfig; sourceTree = "<group>"; };
 		D09CF31069149F0C399A9D5B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D15C41610FD0A78837F84449 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F413322A8C3D2B1A9AB7AEF2 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
@@ -124,7 +124,7 @@
 		A1C304C0BD01C5D2B4B2680A = {
 			isa = PBXGroup;
 			children = (
-				BD9A16D2E75DAF2DC5EDE1E2 /* LiveTranslateHyMT2 */,
+				C7870AF30006A5C38D0AE1E3 /* live-translate-mt2-ios */,
 				EFA34874A49A512CA49DD9D7 /* RealTimeTranslator */,
 				61A5D3572D94E3E8A659C391 /* RealTimeTranslatorTests */,
 				5820E44F3F43540356EBA8CE /* Frameworks */,
@@ -145,21 +145,21 @@
 			path = Streaming;
 			sourceTree = "<group>";
 		};
-		BD9A16D2E75DAF2DC5EDE1E2 /* LiveTranslateHyMT2 */ = {
-			isa = PBXGroup;
-			children = (
-				232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */,
-			);
-			name = LiveTranslateHyMT2;
-			path = .;
-			sourceTree = "<group>";
-		};
 		BF77CBC446BAADA0DDCDA653 /* Translation */ = {
 			isa = PBXGroup;
 			children = (
 				49595E4972703DAB6AB3F580 /* TranslationPipeline.swift */,
 			);
 			path = Translation;
+			sourceTree = "<group>";
+		};
+		C7870AF30006A5C38D0AE1E3 /* live-translate-mt2-ios */ = {
+			isa = PBXGroup;
+			children = (
+				C8DFF6CAB36F023AFAF2BC96 /* Defaults.xcconfig */,
+			);
+			name = "live-translate-mt2-ios";
+			path = .;
 			sourceTree = "<group>";
 		};
 		CD404FF0E378771DFEA15E13 /* ViewModel */ = {
@@ -347,7 +347,7 @@
 /* Begin XCBuildConfiguration section */
 		90A812B714AB0A82CE874961 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */;
+			baseConfigurationReference = C8DFF6CAB36F023AFAF2BC96 /* Defaults.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -367,7 +367,7 @@
 		};
 		A1C02D67B8C6706154DFAC86 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */;
+			baseConfigurationReference = C8DFF6CAB36F023AFAF2BC96 /* Defaults.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -574,7 +574,7 @@
 			repositoryURL = "https://github.com/zetic-ai/ZeticMLangeiOS.git";
 			requirement = {
 				kind = exactVersion;
-				version = 1.9.0;
+				version = 1.10.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

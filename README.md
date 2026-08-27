@@ -11,7 +11,7 @@ the Melange deployment `SJ_zetic/Hy-MT2-1.8B` version `1` for translation.
 - English ASR decoder: `realtonypark/Moonshine-Streaming-ASR-Decoder`
 - Translation: `SJ_zetic/Hy-MT2-1.8B`, version `1`
 - Other configured source languages: Apple on-device speech recognition
-- Runtime: ZeticMLange iOS 1.9.0
+- Runtime: ZeticMLange iOS 1.10.0
 
 English audio is processed in streaming windows rather than waiting for a long
 silence-delimited recording. Translation requests use a latest-result-wins
@@ -77,8 +77,9 @@ are independent of those export dimensions.
 - English uses Moonshine Streaming ASR.
 - Spanish, French, Portuguese, German, Italian, Korean, Japanese and Mandarin
   use Apple speech recognition with `requiresOnDeviceRecognition = true`.
-- Hy-MT2 handles the translation targets configured in
-  `RealTimeTranslator/Models/Language.swift`.
+- Hy-MT2 exposes its complete 38-language translation catalogue in
+  `RealTimeTranslator/Models/Language.swift`. The spoken-language picker only
+  offers languages that currently have an on-device ASR route.
 
 Apple on-device recognition availability varies by locale and iOS installation.
 The app surfaces an error instead of intentionally falling back to cloud speech
@@ -97,3 +98,13 @@ checklist.
 
 The bundled Moonshine `tokenizer.json` originates from
 `UsefulSensors/moonshine-streaming-tiny` and is used under its MIT license.
+
+## Android
+
+`android/` is a debug-buildable Android companion using
+`com.zeticai.mlange:mlange:1.10.0` and
+`ai.moonshine:moonshine-voice:0.1.5`. It uses Moonshine's official Android
+`MicTranscriber` with the published English Streaming model, then sends only
+completed lines to the same Hy-MT2 deployment. Hy-MT2 exposes all 38 supported
+target languages. Moonshine currently publishes streaming ASR only for English,
+so Android's spoken-language control is intentionally fixed to English.

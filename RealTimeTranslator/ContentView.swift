@@ -3,7 +3,8 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var viewModel = TranslatorViewModel()
     @State private var picker: LanguagePickerKind?
-    @State private var showingHistory = false
+    @State private var isReviewingHistory = false
+    @State private var pendingNewItemCount = 0
 
     var body: some View {
         ZStack {
@@ -24,10 +25,13 @@ struct ContentView: View {
                 }
 
                 translationStage
-                    .frame(maxHeight: .infinity)
 
                 sourceTranscript
                     .padding(.top, 12)
+
+                conversationHistory
+                    .padding(.top, 12)
+                    .frame(maxHeight: .infinity)
 
                 listeningControl
                     .padding(.top, 16)
@@ -60,10 +64,6 @@ struct ContentView: View {
             )
             .presentationDetents([.medium, .large])
         }
-        .sheet(isPresented: $showingHistory) {
-            ConversationHistory(items: viewModel.history)
-                .presentationDetents([.medium, .large])
-        }
     }
 
     private var background: some View {
@@ -94,17 +94,6 @@ struct ContentView: View {
                 .background(Color.green.opacity(0.09))
                 .clipShape(Capsule())
 
-            Button {
-                showingHistory = true
-            } label: {
-                Image(systemName: "clock")
-                    .frame(width: 34, height: 34)
-                    .background(Color.white.opacity(0.07))
-                    .clipShape(Circle())
-            }
-            .foregroundStyle(.white.opacity(0.76))
-            .disabled(viewModel.history.isEmpty)
-            .opacity(viewModel.history.isEmpty ? 0.35 : 1)
         }
     }
 
@@ -144,19 +133,27 @@ struct ContentView: View {
 
     private var translationStage: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(viewModel.targetLanguage.nativeName)
-                .font(.system(size: 12, weight: .bold, design: .rounded))
-                .tracking(1)
-                .foregroundStyle(.cyan.opacity(0.8))
+            HStack {
+                Text("CURRENT TRANSLATION")
+                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .tracking(1)
+                    .foregroundStyle(.cyan.opacity(0.8))
+                Spacer()
+                Text(viewModel.state.label)
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.5))
+            }
 
-            Text(viewModel.translationText)
-                .font(.system(size: 42, weight: .bold, design: .rounded))
-                .minimumScaleFactor(0.65)
-                .lineLimit(7)
-                .foregroundStyle(.white)
-                .contentTransition(.opacity)
-                .animation(.easeOut(duration: 0.18), value: viewModel.translationText)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            ScrollView {
+                Text(viewModel.translationText)
+                    .font(.system(size: 32, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .textSelection(.enabled)
+                    .contentTransition(.opacity)
+                    .animation(.easeOut(duration: 0.18), value: viewModel.translationText)
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+            }
+            .frame(maxHeight: 190)
         }
         .padding(20)
         .frame(maxWidth: .infinity)
@@ -184,16 +181,27 @@ struct ContentView: View {
                 }
             }
 
-            Text(viewModel.sourceText.isEmpty ? "Start speaking…" : viewModel.sourceText)
-                .font(.system(size: 18, weight: .semibold, design: .rounded))
-                .foregroundStyle(viewModel.sourceText.isEmpty ? .white.opacity(0.28) : .white.opacity(0.86))
-                .lineLimit(3)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .topLeading)
+            ScrollView {
+                Text(viewModel.sourceText.isEmpty ? "Start speaking…" : viewModel.sourceText)
+                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .foregroundStyle(viewModel.sourceText.isEmpty ? .white.opacity(0.28) : .white.opacity(0.86))
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .topLeading)
+            }
+            .frame(maxHeight: 100)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 13)
         .background(Color.black.opacity(0.14))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private var conversationHistory: some View {
+        ConversationFeed(
+            items: viewModel.history,
+            isReviewing: $isReviewingHistory,
+            pendingNewItemCount: $pendingNewItemCount
+        )
     }
 
     private var listeningControl: some View {
@@ -434,26 +442,77 @@ private struct LiveAudioBars: View {
     }
 }
 
-private struct ConversationHistory: View {
+private struct ConversationFeed: View {
     let items: [TranslationCard]
-    @Environment(\.dismiss) private var dismiss
+    @Binding var isReviewing: Bool
+    @Binding var pendingNewItemCount: Int
 
     var body: some View {
-        NavigationStack {
-            List(items) { item in
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(item.translation)
-                        .font(.headline)
-                    Text(item.source)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("RECENT TRANSLATIONS")
+                    .font(.system(size: 11, weight: .bold, design: .rounded))
+                    .tracking(0.8)
+                    .foregroundStyle(.white.opacity(0.45))
+                Spacer()
+                if pendingNewItemCount > 0 {
+                    Button("New translations: \(pendingNewItemCount)") {
+                        isReviewing = false
+                        pendingNewItemCount = 0
+                    }
+                    .font(.system(size: 11, weight: .bold, design: .rounded))
+                    .foregroundStyle(.cyan)
                 }
-                .padding(.vertical, 4)
             }
-            .navigationTitle("Conversation")
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+
+            if items.isEmpty {
+                Text("Confirmed translations will appear here.")
+                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.35))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 10) {
+                            ForEach(items.reversed()) { item in
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Text(item.translation)
+                                        .font(.system(size: 18, weight: .bold, design: .rounded))
+                                        .foregroundStyle(.white)
+                                        .textSelection(.enabled)
+                                    Text(item.source)
+                                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                                        .foregroundStyle(.white.opacity(0.58))
+                                        .textSelection(.enabled)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(14)
+                                .background(Color.white.opacity(0.055))
+                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .id(item.id)
+                            }
+                        }
+                    }
+                    .gesture(
+                        DragGesture(minimumDistance: 4)
+                            .onChanged { _ in isReviewing = true }
+                    )
+                    .onChange(of: items) { updatedItems in
+                        guard let newest = updatedItems.first else { return }
+                        if isReviewing {
+                            pendingNewItemCount += 1
+                        } else {
+                            withAnimation {
+                                proxy.scrollTo(newest.id, anchor: .bottom)
+                            }
+                        }
+                    }
+                    .onChange(of: isReviewing) { reviewing in
+                        guard !reviewing, let newest = items.first else { return }
+                        withAnimation {
+                            proxy.scrollTo(newest.id, anchor: .bottom)
+                        }
+                    }
                 }
             }
         }

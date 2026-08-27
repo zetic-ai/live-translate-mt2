@@ -266,7 +266,7 @@ final class TranslatorViewModel: ObservableObject {
         case .moonshineStreaming:
             segment = normalized(update.stableText.isEmpty ? update.text : update.stableText)
         }
-        enqueueTranslation(for: segment)
+        enqueueTranslation(for: segment, isConfirmed: true)
     }
 
     private func scheduleApplePartialCommit(_ text: String) {
@@ -283,16 +283,19 @@ final class TranslatorViewModel: ObservableObject {
                   self.normalized(self.sourceText) == candidate else {
                 return
             }
-            self.enqueueTranslation(for: candidate)
+            self.enqueueTranslation(for: candidate, isConfirmed: false)
         }
     }
 
-    private func enqueueTranslation(for segment: String) {
-        guard segment.count >= 2, !translatedSegments.contains(segment) else { return }
-        translatedSegments.insert(segment)
-        if translatedSegments.count > 20 {
-            translatedSegments.removeAll(keepingCapacity: true)
+    private func enqueueTranslation(for segment: String, isConfirmed: Bool) {
+        guard segment.count >= 2 else { return }
+        if isConfirmed {
+            guard !translatedSegments.contains(segment) else { return }
             translatedSegments.insert(segment)
+            if translatedSegments.count > 20 {
+                translatedSegments.removeAll(keepingCapacity: true)
+                translatedSegments.insert(segment)
+            }
         }
 
         state = .translating
@@ -304,6 +307,7 @@ final class TranslatorViewModel: ObservableObject {
             source: segment,
             sourceLanguage: sourceLanguage,
             targetLanguage: destinationLanguage,
+            shouldAddToHistory: isConfirmed,
             onResult: { [weak self] result in
                 self?.handleTranslation(result, generation: generation)
             }
@@ -320,16 +324,11 @@ final class TranslatorViewModel: ObservableObject {
             guard !value.text.isEmpty else { return }
             translationText = value.text
             translationLatencyMs = value.latencyMs
-            let card = TranslationCard(source: value.source, translation: value.text)
-            if let previous = history.first,
-               value.source.hasPrefix(previous.source),
-               Date().timeIntervalSince(previous.createdAt) < 8 {
-                history[0] = card
-            } else {
-                history.insert(card, at: 0)
-            }
-            if history.count > 20 {
-                history.removeLast(history.count - 20)
+            if value.shouldAddToHistory {
+                history.insert(TranslationCard(source: value.source, translation: value.text), at: 0)
+                if history.count > 20 {
+                    history.removeLast(history.count - 20)
+                }
             }
             state = .listening
             statusMessage = "Listening — translation updated on device."

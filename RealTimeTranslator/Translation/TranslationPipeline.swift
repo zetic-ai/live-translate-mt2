@@ -8,6 +8,7 @@ struct TranslationResult: Sendable {
     let source: String
     let text: String
     let latencyMs: Double
+    let shouldAddToHistory: Bool
 }
 
 final class TranslationPipeline: @unchecked Sendable {
@@ -17,6 +18,7 @@ final class TranslationPipeline: @unchecked Sendable {
         let source: String
         let sourceLanguage: AppLanguage
         let targetLanguage: AppLanguage
+        let shouldAddToHistory: Bool
         let submittedAt: ContinuousClock.Instant
     }
 
@@ -51,6 +53,7 @@ final class TranslationPipeline: @unchecked Sendable {
         source: String,
         sourceLanguage: AppLanguage,
         targetLanguage: AppLanguage,
+        shouldAddToHistory: Bool,
         onResult: @escaping ResultHandler
     ) {
         let cleaned = Self.cleaned(source)
@@ -61,6 +64,7 @@ final class TranslationPipeline: @unchecked Sendable {
                 source: cleaned,
                 sourceLanguage: sourceLanguage,
                 targetLanguage: targetLanguage,
+                shouldAddToHistory: shouldAddToHistory,
                 submittedAt: self.clock.now
             )
             // Translation is a live caption: stale queued hypotheses should
@@ -113,7 +117,8 @@ final class TranslationPipeline: @unchecked Sendable {
             let result = TranslationResult(
                 source: request.source,
                 text: Self.cleanModelOutput(output),
-                latencyMs: latencyMs
+                latencyMs: latencyMs,
+                shouldAddToHistory: request.shouldAddToHistory
             )
             print(
                 "LiveTranslate: translation completed characters=\(result.text.count) latencyMs=\(Int(latencyMs))"

@@ -8,27 +8,19 @@
 
 /* Begin PBXBuildFile section */
 		00C0E31CA4EF2B4CCF623BFE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D09CF31069149F0C399A9D5B /* Assets.xcassets */; };
-		18A009F82111D206347D308E /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = D15C41610FD0A78837F84449 /* README.md */; };
-		20A6486AD2026183F7FB6889 /* tokenizer.json in Resources */ = {isa = PBXBuildFile; fileRef = ACE4AE6F267F01B889F07A9C /* tokenizer.json */; };
-		278ED0E67A1D3407A9F527DF /* MicrophoneCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D70A24256CA6DB43D95083F /* MicrophoneCapture.swift */; };
 		32178602323ADD18C38F4362 /* ZeticMLange in Frameworks */ = {isa = PBXBuildFile; productRef = EEDDFBE4A36C2229D115C11E /* ZeticMLange */; };
 		3A9F014B4B53C4A62D4187BC /* TranscriptStabilizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11933125C15CC815AD4F4496 /* TranscriptStabilizer.swift */; };
 		3BA9AA703B5B096271771AE6 /* RealTimeTranslatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444432CE73DB2CF3BF2B7CA9 /* RealTimeTranslatorApp.swift */; };
 		42E5D1127E66D5A3FA7DCF90 /* TranslatorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5133258710F9D55505A3B04E /* TranslatorViewModel.swift */; };
-		4BEC84BCEB34D085E6AA044E /* VoiceActivityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D8244F37F1A7FB3778E6ED /* VoiceActivityDetector.swift */; };
 		58E3A852290A8F4421192DE7 /* Transcript.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73C13C2220978782C6F7219 /* Transcript.swift */; };
 		58EBFABDCCC2011F332419A8 /* AppleSpeechStreamingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 558D8A50B2EAC9C471D4637A /* AppleSpeechStreamingController.swift */; };
 		5D4B1795B894687C54596070 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6EE859BBA1916FD4ACF02CE4 /* Accelerate.framework */; };
-		6B8D13198CC2442426862441 /* MoonshineModelContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05CDC7E72BFBFA7749791C6A /* MoonshineModelContract.swift */; };
 		6EEF24C374FB41DDE9FFAAD9 /* AVFAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 970F99EC80BA4CC427EA26F4 /* AVFAudio.framework */; };
 		760AA88E5DEDD8C27652E84F /* TranscriptStabilizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0603A149F2222FB4C1581BA8 /* TranscriptStabilizerTests.swift */; };
-		792867099D5B3BA3247A7FF2 /* ZeticMoonshineBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49C89F67C346187644762E0C /* ZeticMoonshineBackend.swift */; };
-		79746D9328D3B78736D63235 /* MoonshineTokenizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55933104D9495B083457E876 /* MoonshineTokenizer.swift */; };
 		9ABBBC1E7CEA80A2A515406F /* TranslationPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49595E4972703DAB6AB3F580 /* TranslationPipeline.swift */; };
 		CD36916528FBC3C63C00A210 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = F413322A8C3D2B1A9AB7AEF2 /* Language.swift */; };
 		DC5DCFD13E419229025A4720 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E6B350C6318CCE26BA5258D /* ContentView.swift */; };
 		DEDCCD8F74D8F991A6EB31F6 /* ModelStorageMaintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9AA57B1AE6BBC27BA7FBA73 /* ModelStorageMaintenance.swift */; };
-		E4E28270A5431635A5C1F57C /* StreamingASRController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA73E917533215D1AF4BD849 /* StreamingASRController.swift */; };
 		E7B2B71DA79F2ABE4F637C8D /* Speech.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8F18199570E669049B0EAE32 /* Speech.framework */; };
 /* End PBXBuildFile section */
 
@@ -43,18 +35,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		05CDC7E72BFBFA7749791C6A /* MoonshineModelContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonshineModelContract.swift; sourceTree = "<group>"; };
 		0603A149F2222FB4C1581BA8 /* TranscriptStabilizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptStabilizerTests.swift; sourceTree = "<group>"; };
 		11933125C15CC815AD4F4496 /* TranscriptStabilizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptStabilizer.swift; sourceTree = "<group>"; };
-		232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Defaults.xcconfig; sourceTree = "<group>"; };
-		25D8244F37F1A7FB3778E6ED /* VoiceActivityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceActivityDetector.swift; sourceTree = "<group>"; };
 		444432CE73DB2CF3BF2B7CA9 /* RealTimeTranslatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealTimeTranslatorApp.swift; sourceTree = "<group>"; };
 		49595E4972703DAB6AB3F580 /* TranslationPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationPipeline.swift; sourceTree = "<group>"; };
-		49C89F67C346187644762E0C /* ZeticMoonshineBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZeticMoonshineBackend.swift; sourceTree = "<group>"; };
 		5133258710F9D55505A3B04E /* TranslatorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslatorViewModel.swift; sourceTree = "<group>"; };
 		558D8A50B2EAC9C471D4637A /* AppleSpeechStreamingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSpeechStreamingController.swift; sourceTree = "<group>"; };
-		55933104D9495B083457E876 /* MoonshineTokenizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonshineTokenizer.swift; sourceTree = "<group>"; };
-		6D70A24256CA6DB43D95083F /* MicrophoneCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrophoneCapture.swift; sourceTree = "<group>"; };
 		6E6B350C6318CCE26BA5258D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6EE859BBA1916FD4ACF02CE4 /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
 		82E5327CF560645C12198CF8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -62,10 +48,8 @@
 		8FAC9C6D9F447D7FC6036CD8 /* LiveTranslateHyMT2Tests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LiveTranslateHyMT2Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		970F99EC80BA4CC427EA26F4 /* AVFAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFAudio.framework; path = System/Library/Frameworks/AVFAudio.framework; sourceTree = SDKROOT; };
 		989C9E91C7B152B2976AC49C /* LiveTranslateHyMT2.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LiveTranslateHyMT2.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		ACE4AE6F267F01B889F07A9C /* tokenizer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tokenizer.json; sourceTree = "<group>"; };
-		BA73E917533215D1AF4BD849 /* StreamingASRController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingASRController.swift; sourceTree = "<group>"; };
+		C8DFF6CAB36F023AFAF2BC96 /* Defaults.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Defaults.xcconfig; sourceTree = "<group>"; };
 		D09CF31069149F0C399A9D5B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		D15C41610FD0A78837F84449 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F413322A8C3D2B1A9AB7AEF2 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
 		F73C13C2220978782C6F7219 /* Transcript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transcript.swift; sourceTree = "<group>"; };
 		F9AA57B1AE6BBC27BA7FBA73 /* ModelStorageMaintenance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelStorageMaintenance.swift; sourceTree = "<group>"; };
@@ -104,15 +88,6 @@
 			path = RealTimeTranslatorTests;
 			sourceTree = "<group>";
 		};
-		82FE0FC85079B576A481EFD4 /* Audio */ = {
-			isa = PBXGroup;
-			children = (
-				6D70A24256CA6DB43D95083F /* MicrophoneCapture.swift */,
-				25D8244F37F1A7FB3778E6ED /* VoiceActivityDetector.swift */,
-			);
-			path = Audio;
-			sourceTree = "<group>";
-		};
 		918C2DB1BDE06B7B81F588DF /* Storage */ = {
 			isa = PBXGroup;
 			children = (
@@ -124,7 +99,7 @@
 		A1C304C0BD01C5D2B4B2680A = {
 			isa = PBXGroup;
 			children = (
-				BD9A16D2E75DAF2DC5EDE1E2 /* LiveTranslateHyMT2 */,
+				C7870AF30006A5C38D0AE1E3 /* live-translate-mt2-ios */,
 				EFA34874A49A512CA49DD9D7 /* RealTimeTranslator */,
 				61A5D3572D94E3E8A659C391 /* RealTimeTranslatorTests */,
 				5820E44F3F43540356EBA8CE /* Frameworks */,
@@ -136,22 +111,9 @@
 			isa = PBXGroup;
 			children = (
 				558D8A50B2EAC9C471D4637A /* AppleSpeechStreamingController.swift */,
-				05CDC7E72BFBFA7749791C6A /* MoonshineModelContract.swift */,
-				55933104D9495B083457E876 /* MoonshineTokenizer.swift */,
-				BA73E917533215D1AF4BD849 /* StreamingASRController.swift */,
 				11933125C15CC815AD4F4496 /* TranscriptStabilizer.swift */,
-				49C89F67C346187644762E0C /* ZeticMoonshineBackend.swift */,
 			);
 			path = Streaming;
-			sourceTree = "<group>";
-		};
-		BD9A16D2E75DAF2DC5EDE1E2 /* LiveTranslateHyMT2 */ = {
-			isa = PBXGroup;
-			children = (
-				232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */,
-			);
-			name = LiveTranslateHyMT2;
-			path = .;
 			sourceTree = "<group>";
 		};
 		BF77CBC446BAADA0DDCDA653 /* Translation */ = {
@@ -160,6 +122,15 @@
 				49595E4972703DAB6AB3F580 /* TranslationPipeline.swift */,
 			);
 			path = Translation;
+			sourceTree = "<group>";
+		};
+		C7870AF30006A5C38D0AE1E3 /* live-translate-mt2-ios */ = {
+			isa = PBXGroup;
+			children = (
+				C8DFF6CAB36F023AFAF2BC96 /* Defaults.xcconfig */,
+			);
+			name = "live-translate-mt2-ios";
+			path = .;
 			sourceTree = "<group>";
 		};
 		CD404FF0E378771DFEA15E13 /* ViewModel */ = {
@@ -188,15 +159,6 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
-		DC295F6838ADCB5CEC42B974 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				D15C41610FD0A78837F84449 /* README.md */,
-				ACE4AE6F267F01B889F07A9C /* tokenizer.json */,
-			);
-			path = Resources;
-			sourceTree = "<group>";
-		};
 		EFA34874A49A512CA49DD9D7 /* RealTimeTranslator */ = {
 			isa = PBXGroup;
 			children = (
@@ -204,9 +166,7 @@
 				6E6B350C6318CCE26BA5258D /* ContentView.swift */,
 				82E5327CF560645C12198CF8 /* Info.plist */,
 				444432CE73DB2CF3BF2B7CA9 /* RealTimeTranslatorApp.swift */,
-				82FE0FC85079B576A481EFD4 /* Audio */,
 				D661A994B6560E5FCC5D9B6D /* Models */,
-				DC295F6838ADCB5CEC42B974 /* Resources */,
 				918C2DB1BDE06B7B81F588DF /* Storage */,
 				A7848AE5E806A9D078050626 /* Streaming */,
 				BF77CBC446BAADA0DDCDA653 /* Translation */,
@@ -296,8 +256,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				00C0E31CA4EF2B4CCF623BFE /* Assets.xcassets in Resources */,
-				18A009F82111D206347D308E /* README.md in Resources */,
-				20A6486AD2026183F7FB6889 /* tokenizer.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,18 +269,12 @@
 				58EBFABDCCC2011F332419A8 /* AppleSpeechStreamingController.swift in Sources */,
 				DC5DCFD13E419229025A4720 /* ContentView.swift in Sources */,
 				CD36916528FBC3C63C00A210 /* Language.swift in Sources */,
-				278ED0E67A1D3407A9F527DF /* MicrophoneCapture.swift in Sources */,
 				DEDCCD8F74D8F991A6EB31F6 /* ModelStorageMaintenance.swift in Sources */,
-				6B8D13198CC2442426862441 /* MoonshineModelContract.swift in Sources */,
-				79746D9328D3B78736D63235 /* MoonshineTokenizer.swift in Sources */,
 				3BA9AA703B5B096271771AE6 /* RealTimeTranslatorApp.swift in Sources */,
-				E4E28270A5431635A5C1F57C /* StreamingASRController.swift in Sources */,
 				58E3A852290A8F4421192DE7 /* Transcript.swift in Sources */,
 				3A9F014B4B53C4A62D4187BC /* TranscriptStabilizer.swift in Sources */,
 				9ABBBC1E7CEA80A2A515406F /* TranslationPipeline.swift in Sources */,
 				42E5D1127E66D5A3FA7DCF90 /* TranslatorViewModel.swift in Sources */,
-				4BEC84BCEB34D085E6AA044E /* VoiceActivityDetector.swift in Sources */,
-				792867099D5B3BA3247A7FF2 /* ZeticMoonshineBackend.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -347,7 +299,7 @@
 /* Begin XCBuildConfiguration section */
 		90A812B714AB0A82CE874961 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */;
+			baseConfigurationReference = C8DFF6CAB36F023AFAF2BC96 /* Defaults.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -367,7 +319,7 @@
 		};
 		A1C02D67B8C6706154DFAC86 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 232B613A9D6CA8171A2BDD98 /* Defaults.xcconfig */;
+			baseConfigurationReference = C8DFF6CAB36F023AFAF2BC96 /* Defaults.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -574,7 +526,7 @@
 			repositoryURL = "https://github.com/zetic-ai/ZeticMLangeiOS.git";
 			requirement = {
 				kind = exactVersion;
-				version = 1.9.0;
+				version = 1.10.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

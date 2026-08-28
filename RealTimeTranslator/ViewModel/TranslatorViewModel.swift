@@ -2,7 +2,7 @@ import Foundation
 
 @MainActor
 final class TranslatorViewModel: ObservableObject {
-    @Published var sourceProfile = ASRModelProfile.bundled[0]
+    @Published var sourceProfile = ASRModelProfile.preferredProfile()
     @Published var targetLanguage = LanguageCatalog.translationTargets.first(where: { $0.id == "ko" })!
     @Published var state: LiveState = .ready
     @Published var sourceText = ""
@@ -13,29 +13,25 @@ final class TranslatorViewModel: ObservableObject {
     @Published var audioLevel: Float = 0
     @Published var asrLatencyMs: Double = 0
     @Published var translationLatencyMs: Double = 0
-    @Published var statusMessage = "Preparing private on-device models…"
+    @Published var statusMessage = "Preparing the on-device translation model…"
     @Published var isPrepared = false
 
-    private let moonshine = ZeticMoonshineBackend()
     private let translator = TranslationPipeline()
-    private lazy var stream = StreamingASRController(backend: moonshine)
-    private var appleStream: AppleSpeechStreamingController?
-    private var preparedProfileID: String?
+    private var speechStream: AppleSpeechStreamingController?
     private var translatedSegments = Set<String>()
     private var translationGeneration: UInt = 0
-    private var applePartialCommitTask: Task<Void, Never>?
     private var stopped = false
 
-    var isListening: Bool {
-        state == .listening || state == .translating
-    }
+    var isListening: Bool { state == .listening || state == .translating }
+    var canSwapLanguages: Bool { ASRModelProfile.profile(for: targetLanguage) != nil }
+    var availableSourceProfiles: [ASRModelProfile] { ASRModelProfile.bundled }
+    var availableTargetLanguages: [AppLanguage] { LanguageCatalog.translationTargets }
 
     func prepareAndStart() async {
         guard !isPrepared else {
             await startListening()
             return
         }
-
         let key = configuredPersonalKey()
         guard !key.isEmpty else {
             state = .setup
@@ -47,43 +43,19 @@ final class TranslatorViewModel: ObservableObject {
         stopped = false
         state = .loading(0)
         statusMessage = "Optimizing on-device storage…"
-
-        await Task.detached(priority: .utility) {
-            ModelStorageMaintenance.runBeforeLoadingModels()
-        }.value
-
-        statusMessage = "Loading Moonshine streaming ASR…"
+        await Task.detached(priority: .utility) { ModelStorageMaintenance.runBeforeLoadingModels() }.value
 
         do {
-            guard let moonshineProfile = ASRModelProfile.bundled.first(where: {
-                $0.engine == .moonshineStreaming
-            }) else {
-                throw MoonshineBackendError.notReady
-            }
-            try await moonshine.prepare(
-                personalKey: key,
-                profile: moonshineProfile,
-                onProgress: { [weak self] progress in
-                    Task { @MainActor in
-                        self?.state = .loading(progress * 0.45)
-                        self?.statusMessage = "Loading Moonshine \(Int(progress * 100))%"
-                    }
+            try await translator.prepare(personalKey: key, onProgress: { [weak self] progress in
+                Task { @MainActor in
+                    self?.state = .loading(progress)
+                    self?.statusMessage = "Loading translation model \(Int(progress * 100))%"
                 }
-            )
-            preparedProfileID = moonshineProfile.id
-            try await translator.prepare(
-                personalKey: key,
-                onProgress: { [weak self] progress in
-                    Task { @MainActor in
-                        self?.state = .loading(0.45 + (progress * 0.55))
-                        self?.statusMessage = "Loading translation model \(Int(progress * 100))%"
-                    }
-                }
-            )
+            })
             guard !stopped else { return }
             isPrepared = true
             state = .ready
-            statusMessage = "Models stay on this device after download."
+            statusMessage = defaultSpeechStatus()
             await startListening()
         } catch {
             let message = userFacingMessage(for: error)
@@ -94,55 +66,29 @@ final class TranslatorViewModel: ObservableObject {
     }
 
     func toggleListening() async {
-        if isListening {
-            pause()
-        } else if isPrepared {
-            await startListening()
-        } else {
-            await prepareAndStart()
-        }
+        if isListening { pause() }
+        else if isPrepared { await startListening() }
+        else { await prepareAndStart() }
     }
 
     func startListening() async {
         guard isPrepared else { return }
-        let onUpdate: StreamingASRController.UpdateHandler = { [weak self] update in
-            self?.handleTranscript(update)
-        }
-        let onState: StreamingASRController.StateHandler = { [weak self] speaking, level in
-            self?.isSpeaking = speaking
-            self?.audioLevel = level
-        }
-        let onError: StreamingASRController.ErrorHandler = { [weak self] message in
-            self?.state = .failed(message)
-            self?.statusMessage = message
-        }
-
-        switch sourceProfile.engine {
-        case .moonshineStreaming:
-            guard preparedProfileID == sourceProfile.id else { return }
-            do {
-                try await stream.start(
-                    onUpdate: onUpdate,
-                    onState: onState,
-                    onError: onError
-                )
-            } catch {
-                state = .failed(error.localizedDescription)
-                statusMessage = error.localizedDescription
-                return
+        stopSpeechOnly()
+        let controller = AppleSpeechStreamingController(localeIdentifier: sourceProfile.language.id)
+        speechStream = controller
+        controller.start(
+            onUpdate: { [weak self] update in self?.handleTranscript(update) },
+            onState: { [weak self] speaking, level in
+                self?.isSpeaking = speaking
+                self?.audioLevel = level
+            },
+            onError: { [weak self] message in
+                self?.state = .failed(message)
+                self?.statusMessage = message
             }
-        case .appleOnDevice(let localeIdentifier):
-            let controller = AppleSpeechStreamingController(localeIdentifier: localeIdentifier)
-            appleStream = controller
-            controller.start(
-                onUpdate: onUpdate,
-                onState: onState,
-                onError: onError
-            )
-        }
-
+        )
         state = .listening
-        statusMessage = "\(sourceProfile.engine.shortLabel). Speak naturally."
+        statusMessage = "Apple Speech · \(sourceProfile.language.name). Speak naturally."
     }
 
     func selectSource(_ profile: ASRModelProfile) async {
@@ -151,11 +97,10 @@ final class TranslatorViewModel: ObservableObject {
         stopSpeechOnly()
         sourceProfile = profile
         resetConversationForLanguageChange()
-        if shouldResume {
-            await startListening()
-        } else {
+        if shouldResume { await startListening() }
+        else {
             state = .paused
-            statusMessage = "\(profile.engine.shortLabel). Tap the microphone to start."
+            statusMessage = "Apple Speech · \(profile.language.name). Tap the microphone to start."
         }
     }
 
@@ -165,9 +110,7 @@ final class TranslatorViewModel: ObservableObject {
         invalidatePendingTranslations()
         translatedSegments.removeAll()
         translationText = "Listening for \(sourceProfile.language.name)…"
-        if state == .translating {
-            state = .listening
-        }
+        if state == .translating { state = .listening }
     }
 
     func swapLanguages() async {
@@ -178,32 +121,25 @@ final class TranslatorViewModel: ObservableObject {
         sourceProfile = nextSource
         targetLanguage = oldSource
         resetConversationForLanguageChange()
-        if shouldResume {
-            await startListening()
-        } else {
-            state = .paused
-            statusMessage = "\(nextSource.engine.shortLabel). Tap the microphone to start."
-        }
+        if shouldResume { await startListening() }
+        else { state = .paused }
     }
 
-    var canSwapLanguages: Bool {
-        ASRModelProfile.profile(for: targetLanguage) != nil
+    func pause() {
+        stopSpeechOnly()
+        state = .paused
+        statusMessage = "Paused. Tap the microphone to resume."
     }
 
-    var availableSourceProfiles: [ASRModelProfile] {
-        ASRModelProfile.bundled
-    }
-
-    var availableTargetLanguages: [AppLanguage] {
-        LanguageCatalog.translationTargets.filter { $0.id != sourceProfile.language.id }
+    func stop() {
+        stopped = true
+        stopSpeechOnly()
+        translator.close()
     }
 
     private func stopSpeechOnly() {
-        applePartialCommitTask?.cancel()
-        applePartialCommitTask = nil
-        stream.stop()
-        appleStream?.stop()
-        appleStream = nil
+        speechStream?.stop()
+        speechStream = nil
         isSpeaking = false
         audioLevel = 0
     }
@@ -216,120 +152,47 @@ final class TranslatorViewModel: ObservableObject {
         translatedSegments.removeAll()
     }
 
-    func pause() {
-        stopSpeechOnly()
-        state = .paused
-        statusMessage = "Paused. Tap the microphone to resume."
-    }
-
-    func clear() {
-        invalidatePendingTranslations()
-        sourceText = ""
-        stableSourceText = ""
-        translationText = "Your translation will appear here"
-        history.removeAll()
-        translatedSegments.removeAll()
-    }
-
-    func stop() {
-        stopped = true
-        stopSpeechOnly()
-        moonshine.close()
-        translator.close()
-    }
-
     private func handleTranscript(_ update: TranscriptUpdate) {
-        #if DEBUG
-        print(
-            "LiveTranslate: transcript engine=\(sourceProfile.engine.shortLabel) "
-                + "kind=\(update.kind) text=\(update.text.debugDescription)"
-        )
-        #endif
         sourceText = update.text
         stableSourceText = update.stableText
         asrLatencyMs = update.latencyMs
-
         guard update.kind == .final else {
-            if case .appleOnDevice = sourceProfile.engine {
-                scheduleApplePartialCommit(update.text)
-            }
             state = .listening
+            enqueueTranslation(for: normalized(update.text), isConfirmed: false)
             return
         }
-
-        applePartialCommitTask?.cancel()
-        applePartialCommitTask = nil
-        let segment: String
-        switch sourceProfile.engine {
-        case .appleOnDevice:
-            segment = normalized(update.text)
-        case .moonshineStreaming:
-            segment = normalized(update.stableText.isEmpty ? update.text : update.stableText)
-        }
-        enqueueTranslation(for: segment)
+        enqueueTranslation(for: normalized(update.text), isConfirmed: true)
     }
 
-    private func scheduleApplePartialCommit(_ text: String) {
-        applePartialCommitTask?.cancel()
-        let candidate = normalized(text)
-        guard candidate.count >= 2 else { return }
-        let generation = translationGeneration
-        let profileID = sourceProfile.id
-        applePartialCommitTask = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: 900_000_000)
-            guard !Task.isCancelled, let self,
-                  generation == self.translationGeneration,
-                  profileID == self.sourceProfile.id,
-                  self.normalized(self.sourceText) == candidate else {
-                return
-            }
-            self.enqueueTranslation(for: candidate)
-        }
-    }
-
-    private func enqueueTranslation(for segment: String) {
-        guard segment.count >= 2, !translatedSegments.contains(segment) else { return }
-        translatedSegments.insert(segment)
-        if translatedSegments.count > 20 {
-            translatedSegments.removeAll(keepingCapacity: true)
+    private func enqueueTranslation(for segment: String, isConfirmed: Bool) {
+        guard segment.count >= 2 else { return }
+        if isConfirmed {
+            guard !translatedSegments.contains(segment) else { return }
             translatedSegments.insert(segment)
+            if translatedSegments.count > 20 { translatedSegments.removeAll(keepingCapacity: true) }
         }
-
         state = .translating
-        statusMessage = "Translating the latest stable phrase…"
+        statusMessage = "Translating the latest phrase…"
         let generation = translationGeneration
-        let sourceLanguage = sourceProfile.language
-        let destinationLanguage = targetLanguage
         translator.enqueue(
             source: segment,
-            sourceLanguage: sourceLanguage,
-            targetLanguage: destinationLanguage,
-            onResult: { [weak self] result in
-                self?.handleTranslation(result, generation: generation)
-            }
+            sourceLanguage: sourceProfile.language,
+            targetLanguage: targetLanguage,
+            shouldAddToHistory: isConfirmed,
+            onResult: { [weak self] result in self?.handleTranslation(result, generation: generation) }
         )
     }
 
-    private func handleTranslation(
-        _ result: Result<TranslationResult, Error>,
-        generation: UInt
-    ) {
+    private func handleTranslation(_ result: Result<TranslationResult, Error>, generation: UInt) {
         guard generation == translationGeneration else { return }
         switch result {
         case .success(let value):
             guard !value.text.isEmpty else { return }
             translationText = value.text
             translationLatencyMs = value.latencyMs
-            let card = TranslationCard(source: value.source, translation: value.text)
-            if let previous = history.first,
-               value.source.hasPrefix(previous.source),
-               Date().timeIntervalSince(previous.createdAt) < 8 {
-                history[0] = card
-            } else {
-                history.insert(card, at: 0)
-            }
-            if history.count > 20 {
-                history.removeLast(history.count - 20)
+            if value.shouldAddToHistory {
+                history.insert(TranslationCard(source: value.source, translation: value.text), at: 0)
+                if history.count > 20 { history.removeLast(history.count - 20) }
             }
             state = .listening
             statusMessage = "Listening — translation updated on device."
@@ -340,10 +203,21 @@ final class TranslatorViewModel: ObservableObject {
     }
 
     private func invalidatePendingTranslations() {
-        applePartialCommitTask?.cancel()
-        applePartialCommitTask = nil
         translationGeneration &+= 1
         translator.resetPending()
+    }
+
+    private func defaultSpeechStatus() -> String {
+        let preferredLanguage: String?
+        if #available(iOS 26, *) {
+            preferredLanguage = Locale.preferredLocales.first?.language.languageCode?.identifier
+        } else {
+            preferredLanguage = Locale.preferredLanguages.first.map(Locale.init(identifier:))?.language.languageCode?.identifier
+        }
+        if preferredLanguage != sourceProfile.language.id {
+            return "Device language is unavailable in this app; using \(sourceProfile.language.name)."
+        }
+        return "Apple Speech availability and on-device processing depend on this iPhone and its language downloads."
     }
 
     private func configuredPersonalKey() -> String {
@@ -358,10 +232,7 @@ final class TranslatorViewModel: ObservableObject {
 
     private func userFacingMessage(for error: Error) -> String {
         let detail = error.localizedDescription.lowercased()
-        if detail.contains("no space left on device")
-            || detail.contains("nsposixerrordomain code=28") {
-            return "Not enough iPhone storage. Free 6–8 GB, then reopen the app."
-        }
-        return error.localizedDescription
+        if detail.contains("no space left on device") { return "Not enough storage for the translation model." }
+        return "Could not prepare the translation model. Check your key and connection."
     }
 }

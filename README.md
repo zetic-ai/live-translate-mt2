@@ -1,99 +1,54 @@
-# Live Translate MT2 for iOS
+# Live Translate MT2
 
-A minimal, on-device real-time speech translator for iPhone. This edition uses
-the Melange deployment `SJ_zetic/Hy-MT2-1.8B` version `1` for translation.
+An on-device Hy-MT2 translation demo for iOS and Android. Both apps use the
+platform speech-recognition service for streaming transcription and Melange
+`1.10.0` for `SJ_zetic/Hy-MT2-1.8B` translation.
 
-![Live Translate MT2 icon](Design/AppIcon-HyMT2-Master.png)
+## Language and privacy notes
 
-## Model pipeline
+- The speak-language picker defaults to the device's preferred language and
+  can be changed independently from the translation target.
+- Hy-MT2 exposes its complete 38-language target catalogue.
+- Apple Speech and Android `SpeechRecognizer` support, availability, and
+  whether recognition stays on-device depend on the OS, device, installed
+  language packs, and selected speech service. The app checks availability and
+  shows an actionable status when a selected language is unavailable.
+- Translation runs through the configured Melange model. Speech recognition is
+  not represented as guaranteed on-device or offline.
 
-- English ASR: `realtonypark/Moonshine-Streaming-ASR-Encoder`
-- English ASR decoder: `realtonypark/Moonshine-Streaming-ASR-Decoder`
-- Translation: `SJ_zetic/Hy-MT2-1.8B`, version `1`
-- Other configured source languages: Apple on-device speech recognition
-- Runtime: ZeticMLange iOS 1.9.0
+## UX
 
-English audio is processed in streaming windows rather than waiting for a long
-silence-delimited recording. Translation requests use a latest-result-wins
-queue so stale partial captions do not delay newer speech.
+- The current translation card and source text both scroll instead of clipping
+  long utterances.
+- Confirmed utterances are added once to recent history; revisable partials
+  update only the current translation.
+- The UI uses a white background, high-contrast foreground content, and the
+  iOS safe area / Android system bars.
 
-The original HY-MT1.5 app is a separate project and bundle. This repository
-contains only the Hy-MT2 edition.
+## Setup
 
-## Requirements
+Set a Melange personal key locally. Never commit it.
 
-- Xcode with iOS 16.6 or later SDK support
-- A physical iPhone for microphone and representative on-device testing
-- XcodeGen
-- A Melange personal key with access to the three deployments listed above
-
-## One-time setup
-
-Generate the Xcode project and create a local key configuration:
+### iOS
 
 ```bash
 cp PersonalKey.xcconfig.example PersonalKey.xcconfig
 xcodegen generate
 ```
 
-Replace the placeholder in `PersonalKey.xcconfig` with your Melange personal
-key. That file is ignored by Git and must never be committed.
-
-Open `LiveTranslateHyMT2.xcodeproj`, select your development team and physical
-iPhone, then run the `LiveTranslateHyMT2` scheme. Model artifacts download into
-the app's private data container on first launch.
-
-## Build check
+Build with a physical iPhone selected for microphone and speech testing:
 
 ```bash
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
-xcodebuild build \
-  -project LiveTranslateHyMT2.xcodeproj \
-  -scheme LiveTranslateHyMT2 \
-  -destination generic/platform=iOS \
+xcodebuild build -project LiveTranslateHyMT2.xcodeproj \
+  -scheme LiveTranslateHyMT2 -destination generic/platform=iOS \
   CODE_SIGNING_ALLOWED=NO
 ```
 
-## Speech model contract
+### Android
 
-The two Moonshine deployments use a fixed-shape contract isolated in:
+Add `MLANGE_PERSONAL_KEY` to your user Gradle properties, then run:
 
-- `RealTimeTranslator/Streaming/MoonshineModelContract.swift`
-- `RealTimeTranslator/Streaming/ZeticMoonshineBackend.swift`
-
-The current bridge expects:
-
-- Encoder input: Float32 waveform, `[1, 160000]`
-- Encoder output: Float32 hidden states, `[1, 500, 768]`
-- Decoder inputs: Int64 token IDs `[1, 64]` and encoder hidden states
-- Decoder output: Float32 logits, `[1, 64, vocabulary]`
-
-If the deployments change, verify these shapes in Melange before updating the
-contract. The audio capture, transcript stabilization, translation queue and UI
-are independent of those export dimensions.
-
-## Language routing
-
-- English uses Moonshine Streaming ASR.
-- Spanish, French, Portuguese, German, Italian, Korean, Japanese and Mandarin
-  use Apple speech recognition with `requiresOnDeviceRecognition = true`.
-- Hy-MT2 handles the translation targets configured in
-  `RealTimeTranslator/Models/Language.swift`.
-
-Apple on-device recognition availability varies by locale and iOS installation.
-The app surfaces an error instead of intentionally falling back to cloud speech
-recognition when an on-device recognizer is unavailable.
-
-## UX
-
-- Tap either language card to switch languages.
-- Use one-tap chips or search the complete language list.
-- Swap languages when both directions have a local ASR route.
-- Pause or resume with the central microphone control.
-- Live source text and translated captions remain visible together.
-
-See [PLAN.md](PLAN.md) for the latency budget, architecture and production
-checklist.
-
-The bundled Moonshine `tokenizer.json` originates from
-`UsefulSensors/moonshine-streaming-tiny` and is used under its MIT license.
+```bash
+cd android
+./gradlew :app:assembleDebug
+```

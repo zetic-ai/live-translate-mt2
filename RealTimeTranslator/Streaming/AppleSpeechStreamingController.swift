@@ -72,18 +72,14 @@ final class AppleSpeechStreamingController: @unchecked Sendable {
         onError: @escaping ErrorHandler
     ) {
         guard active else { return }
+        guard ASRModelProfile.supports(ASRModelProfile.bundled.first(where: { $0.language.id == localeIdentifier })?.language ?? AppLanguage(id: localeIdentifier, name: localeIdentifier, nativeName: localeIdentifier)) else {
+            fail("Speech recognition is unavailable for this language on this iPhone.", onError: onError)
+            return
+        }
         guard let recognizer, recognizer.isAvailable else {
             fail("Speech recognition is unavailable for this language.", onError: onError)
             return
         }
-        guard recognizer.supportsOnDeviceRecognition else {
-            fail(
-                "On-device speech recognition is unavailable for \(localeIdentifier) on this iPhone.",
-                onError: onError
-            )
-            return
-        }
-
         cleanup()
         recognitionID += 1
         let activeRecognitionID = recognitionID
@@ -105,7 +101,6 @@ final class AppleSpeechStreamingController: @unchecked Sendable {
 
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.shouldReportPartialResults = true
-            request.requiresOnDeviceRecognition = true
             self.request = request
 
             let input = audioEngine.inputNode
@@ -272,10 +267,6 @@ final class AppleSpeechStreamingController: @unchecked Sendable {
             self.cleanup()
             Task { @MainActor in onError(message) }
         }
-    }
-
-    private func words(_ text: String) -> [String] {
-        text.split(whereSeparator: \.isWhitespace).map(String.init)
     }
 
     private func normalized(_ text: String) -> String {

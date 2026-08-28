@@ -1,5 +1,5 @@
 import XCTest
-@testable import RealTimeTranslator
+@testable import LiveTranslateHyMT2
 
 final class TranscriptStabilizerTests: XCTestCase {
     func testOnlyCommitsWordsSharedAcrossSuccessiveHypotheses() {

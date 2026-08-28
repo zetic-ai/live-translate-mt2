@@ -67,31 +67,23 @@ struct ContentView: View {
     }
 
     private var background: some View {
-        LinearGradient(
-            colors: [
-                Color(red: 0.025, green: 0.035, blue: 0.055),
-                Color(red: 0.04, green: 0.075, blue: 0.09),
-                Color(red: 0.025, green: 0.04, blue: 0.065)
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-        .ignoresSafeArea()
+        Color.white.ignoresSafeArea()
     }
 
     private var header: some View {
         HStack {
             Text("Translate")
                 .font(.system(size: 24, weight: .bold, design: .rounded))
+                .foregroundStyle(.black)
 
             Spacer()
 
-            Label("On device", systemImage: "lock.fill")
+            Label("Platform speech", systemImage: "waveform")
                 .font(.system(size: 11, weight: .semibold, design: .rounded))
-                .foregroundStyle(.green.opacity(0.8))
+                .foregroundStyle(.green)
                 .padding(.horizontal, 10)
                 .frame(height: 32)
-                .background(Color.green.opacity(0.09))
+                .background(Color.green.opacity(0.12))
                 .clipShape(Capsule())
 
         }
@@ -113,10 +105,10 @@ struct ContentView: View {
                 Image(systemName: "arrow.left.arrow.right")
                     .font(.system(size: 13, weight: .bold))
                     .frame(width: 38, height: 38)
-                    .background(Color.white.opacity(viewModel.canSwapLanguages ? 0.1 : 0.04))
+                    .background(Color.black.opacity(viewModel.canSwapLanguages ? 0.08 : 0.03))
                     .clipShape(Circle())
             }
-            .foregroundStyle(.white.opacity(viewModel.canSwapLanguages ? 0.8 : 0.25))
+            .foregroundStyle(.black.opacity(viewModel.canSwapLanguages ? 0.75 : 0.25))
             .disabled(!viewModel.canSwapLanguages)
             .accessibilityLabel("Swap languages")
 
@@ -141,13 +133,13 @@ struct ContentView: View {
                 Spacer()
                 Text(viewModel.state.label)
                     .font(.system(size: 11, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.5))
+                    .foregroundStyle(.black.opacity(0.58))
             }
 
             ScrollView {
                 Text(viewModel.translationText)
                     .font(.system(size: 32, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.black)
                     .textSelection(.enabled)
                     .contentTransition(.opacity)
                     .animation(.easeOut(duration: 0.18), value: viewModel.translationText)
@@ -159,10 +151,10 @@ struct ContentView: View {
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(Color.white.opacity(0.075))
+                .fill(Color(white: 0.96))
                 .overlay(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                        .stroke(Color.black.opacity(0.1), lineWidth: 1)
                 )
         )
     }
@@ -172,7 +164,7 @@ struct ContentView: View {
             HStack {
                 Text(viewModel.sourceProfile.language.nativeName)
                     .font(.system(size: 11, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(.black.opacity(0.58))
                 Spacer()
                 if !viewModel.stableSourceText.isEmpty {
                     Label("phrase sent", systemImage: "checkmark.circle.fill")
@@ -184,7 +176,7 @@ struct ContentView: View {
             ScrollView {
                 Text(viewModel.sourceText.isEmpty ? "Start speaking…" : viewModel.sourceText)
                     .font(.system(size: 18, weight: .semibold, design: .rounded))
-                    .foregroundStyle(viewModel.sourceText.isEmpty ? .white.opacity(0.28) : .white.opacity(0.86))
+                    .foregroundStyle(viewModel.sourceText.isEmpty ? .black.opacity(0.38) : .black.opacity(0.88))
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .topLeading)
             }
@@ -192,7 +184,7 @@ struct ContentView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 13)
-        .background(Color.black.opacity(0.14))
+        .background(Color(white: 0.94))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
@@ -232,7 +224,7 @@ struct ContentView: View {
 
             Text(viewModel.statusMessage)
                 .font(.system(size: 11, weight: .medium, design: .rounded))
-                .foregroundStyle(.white.opacity(0.42))
+                .foregroundStyle(.black.opacity(0.65))
                 .lineLimit(1)
         }
     }
@@ -263,25 +255,25 @@ private struct LanguageButton: View {
                 Text(eyebrow)
                     .font(.system(size: 9, weight: .bold, design: .rounded))
                     .tracking(0.8)
-                    .foregroundStyle(.white.opacity(0.34))
+                    .foregroundStyle(.black.opacity(0.56))
                 HStack(spacing: 5) {
                     Text(language.nativeName)
                         .font(.system(size: 16, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.black)
                         .lineLimit(1)
                     Image(systemName: "chevron.down")
                         .font(.system(size: 9, weight: .bold))
-                        .foregroundStyle(.white.opacity(0.35))
+                        .foregroundStyle(.black.opacity(0.45))
                 }
                 Text(detail)
                     .font(.system(size: 9, weight: .medium, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.36))
+                    .foregroundStyle(.black.opacity(0.55))
                     .lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 13)
             .frame(height: 66)
-            .background(Color.white.opacity(0.075))
+            .background(Color(white: 0.94))
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -453,7 +445,7 @@ private struct ConversationFeed: View {
                 Text("RECENT TRANSLATIONS")
                     .font(.system(size: 11, weight: .bold, design: .rounded))
                     .tracking(0.8)
-                    .foregroundStyle(.white.opacity(0.45))
+                    .foregroundStyle(.black.opacity(0.55))
                 Spacer()
                 if pendingNewItemCount > 0 {
                     Button("New translations: \(pendingNewItemCount)") {
@@ -468,7 +460,7 @@ private struct ConversationFeed: View {
             if items.isEmpty {
                 Text("Confirmed translations will appear here.")
                     .font(.system(size: 14, weight: .medium, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.35))
+                    .foregroundStyle(.black.opacity(0.52))
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 ScrollViewReader { proxy in
@@ -478,16 +470,16 @@ private struct ConversationFeed: View {
                                 VStack(alignment: .leading, spacing: 5) {
                                     Text(item.translation)
                                         .font(.system(size: 18, weight: .bold, design: .rounded))
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(.black)
                                         .textSelection(.enabled)
                                     Text(item.source)
                                         .font(.system(size: 14, weight: .medium, design: .rounded))
-                                        .foregroundStyle(.white.opacity(0.58))
+                                        .foregroundStyle(.black.opacity(0.68))
                                         .textSelection(.enabled)
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(14)
-                                .background(Color.white.opacity(0.055))
+                                .background(Color(white: 0.94))
                                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                                 .id(item.id)
                             }

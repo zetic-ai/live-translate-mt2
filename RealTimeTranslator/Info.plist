@@ -27,7 +27,7 @@
     <key>NSMicrophoneUsageDescription</key>
     <string>Live Translate MT2 uses the microphone to transcribe and translate speech on this device.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
-    <string>Live Translate MT2 uses on-device speech recognition for languages without Moonshine streaming models.</string>
+    <string>Live Translate MT2 uses Apple speech recognition to transcribe the selected language.</string>
     <key>UILaunchScreen</key>
     <dict/>
     <key>UISupportedInterfaceOrientations</key>
